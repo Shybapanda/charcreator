@@ -1,454 +1,297 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{background:#000;}
-.scene{width:100%;height:700px;position:relative;overflow:hidden;font-family:'Inter',system-ui,sans-serif;}
+body{background:#2a2a2a;}
+.scene{width:100%;height:700px;position:relative;overflow:hidden;font-family:'Tahoma',sans-serif;background:#2a2a2a;}
+.bg-paris{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1920&q=80');background-size:cover;background-position:center;filter:brightness(0.32) saturate(0.5);}
 
-/* BG PARIS */
-.bg-paris{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1920&q=80');background-size:cover;background-position:center;}
-.bg-ov{position:absolute;inset:0;background:rgba(0,0,0,0.78);}
+/* SPLASH */
+.splash{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;}
+.sp-logo{text-align:center;animation:sp-in 0.8s ease 0.2s both;opacity:0;}
+@keyframes sp-in{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.sp-f{font-size:58px;font-weight:900;font-style:italic;color:#1DB954;font-family:Impact,sans-serif;}
+.sp-l{font-size:58px;font-weight:900;font-style:italic;color:#fff;font-family:Impact,sans-serif;}
+.sp-r{display:block;font-size:13px;color:rgba(255,255,255,0.45);letter-spacing:6px;text-transform:uppercase;margin-top:4px;}
+.sp-line{width:0;height:3px;display:flex;margin:12px auto;animation:sp-ln 0.5s ease 0.9s both;}
+@keyframes sp-ln{from{width:0;}to{width:190px;}}
+.sl1{flex:1;background:#002395;}.sl2{flex:1;background:#c8cdd5;}.sl3{flex:1;background:#ED2939;}
+.sp-sub{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:4px;text-transform:uppercase;font-style:italic;margin-bottom:38px;animation:sp-fd 0.5s ease 1.2s both;opacity:0;}
+@keyframes sp-fd{from{opacity:0;}to{opacity:1;}}
+.sp-btn{padding:13px 52px;border-radius:3px;background:linear-gradient(to bottom,#1DB954,#17a348);border:1px solid #0f7a38;border-bottom:3px solid #0a5a28;color:#000;font-size:16px;font-weight:700;cursor:pointer;font-family:Tahoma,sans-serif;transition:all 0.12s;letter-spacing:1px;animation:sp-btn 0.6s ease 1.5s both;opacity:0;}
+@keyframes sp-btn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.sp-btn:hover{background:linear-gradient(to bottom,#22c55e,#1DB954);transform:translateY(-1px);}
+.sp-btn:active{transform:translateY(2px);border-bottom-width:1px;}
+.sp-hint{font-size:10px;color:rgba(255,255,255,0.25);font-style:italic;margin-top:11px;animation:sp-fd 0.5s ease 1.9s both;opacity:0;}
 
-/* BANDE TRICOLORE */
-.tricolor{position:absolute;top:0;left:0;right:0;height:5px;display:flex;z-index:20;}
-.tc1{flex:1;background:#002395;}.tc2{flex:1;background:#e0e5ed;}.tc3{flex:1;background:#ED2939;}
+/* MENU */
+.menu-wrap{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;}
+.menu{width:100%;max-width:800px;display:grid;grid-template-columns:185px 1fr 185px;gap:0;align-items:start;}
 
-/* ══════════════════════════════════
-   ETAPE 1 — SPLASH
-══════════════════════════════════ */
-.splash{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;}
+/* HEADER */
+.m-header{grid-column:1/-1;text-align:center;margin-bottom:20px;}
+.m-f{font-size:32px;font-weight:900;font-style:italic;color:#1DB954;font-family:Impact,sans-serif;}
+.m-l{font-size:32px;font-weight:900;font-style:italic;color:#fff;font-family:Impact,sans-serif;}
+.m-r{display:block;font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:5px;margin-top:2px;}
+.m-steps{display:flex;gap:5px;align-items:center;justify-content:center;margin-top:10px;}
+.m-step{font-size:9px;font-weight:700;color:rgba(255,255,255,0.3);font-style:italic;display:flex;align-items:center;gap:4px;}
+.m-step.a{color:rgba(29,185,84,0.9);}
+.m-step.d{color:rgba(29,185,84,0.5);}
+.m-stn{width:15px;height:15px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:8px;font-style:normal;}
+.m-step.d .m-stn{background:rgba(29,185,84,0.1);}
+.m-ss{width:12px;height:1px;background:rgba(255,255,255,0.15);}
 
-.sp-logo{text-align:center;animation:sp-logo-in 0.9s ease 0.3s both;opacity:0;}
-@keyframes sp-logo-in{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
-.sp-france{font-size:62px;font-weight:900;font-style:italic;color:#1DB954;font-family:Impact,sans-serif;letter-spacing:-1px;text-shadow:0 0 60px rgba(29,185,84,0.15);}
-.sp-life{font-size:62px;font-weight:900;font-style:italic;color:#fff;font-family:Impact,sans-serif;letter-spacing:-1px;}
-.sp-rp{display:block;font-size:16px;font-weight:700;font-style:italic;color:rgba(255,255,255,0.35);letter-spacing:7px;margin-top:4px;font-family:Impact,sans-serif;text-align:center;}
+/* GAUCHE */
+.m-left{display:flex;flex-direction:column;gap:10px;padding-right:18px;}
+.m-sec{font-size:9px;font-weight:700;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;font-style:italic;margin-bottom:5px;}
 
-.sp-line{width:0;height:3px;display:flex;margin:14px auto;animation:sp-line-in 0.5s ease 1s both;}
-@keyframes sp-line-in{from{width:0;}to{width:200px;}}
-.sl1{flex:1;background:#002395;}.sl2{flex:1;background:#e0e5ed;}.sl3{flex:1;background:#ED2939;}
+/* SEXE */
+.m-sexe{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:8px;}
+.m-sx{padding:9px 4px;border-radius:3px;border:1px solid rgba(29,185,84,0.4);background:rgba(29,185,84,0.08);cursor:pointer;text-align:center;transition:all 0.12s;font-family:Impact,sans-serif;font-weight:900;font-style:italic;}
+.m-sx:hover{background:rgba(29,185,84,0.16);border-color:rgba(29,185,84,0.6);}
+.m-sx.m{border-color:#1DB954;border-bottom:2px solid #0f7a38;background:rgba(29,185,84,0.22);box-shadow:0 0 8px rgba(29,185,84,0.15);}
+.m-sx.f{border-color:#1DB954;border-bottom:2px solid #0f7a38;background:rgba(29,185,84,0.22);box-shadow:0 0 8px rgba(29,185,84,0.15);}
+.m-sx-ico{font-size:17px;display:block;margin-bottom:2px;}
+.m-sx-lbl{font-size:12px;color:#fff;}
 
-.sp-sub{font-size:11px;color:rgba(255,255,255,0.2);letter-spacing:4px;text-transform:uppercase;font-style:italic;margin-bottom:40px;animation:sp-fade 0.5s ease 1.3s both;opacity:0;}
-@keyframes sp-fade{from{opacity:0;}to{opacity:1;}}
+/* SKINS */
+.m-skins{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px;}
+.m-skb{width:28px;height:28px;border-radius:3px;border:1px solid rgba(29,185,84,0.4);background:rgba(29,185,84,0.08);cursor:pointer;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;transition:all 0.12s;font-family:Impact,sans-serif;font-style:italic;}
+.m-skb:hover{background:rgba(29,185,84,0.2);border-color:#1DB954;}
+.m-skb.sel{background:linear-gradient(to bottom,#1DB954,#17a348);border-color:#0f7a38;border-bottom:2px solid #0a5a28;color:#000;box-shadow:0 0 6px rgba(29,185,84,0.3);}
+.m-skb.self{background:linear-gradient(to bottom,#1DB954,#17a348);border-color:#0f7a38;border-bottom:2px solid #0a5a28;color:#000;}
+.m-hint{font-size:10px;color:rgba(255,255,255,0.3);font-style:italic;}
 
-.sp-btn{
-  padding:15px 60px;border-radius:5px;
-  background:#1DB954;border:none;
-  color:#000;font-size:18px;font-weight:900;
-  cursor:pointer;font-family:Impact,sans-serif;
-  letter-spacing:2px;font-style:italic;
-  transition:all 0.15s;
-  animation:sp-btn-in 0.6s ease 1.6s both;opacity:0;
-  position:relative;overflow:hidden;
-}
-@keyframes sp-btn-in{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
-.sp-btn::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:rgba(255,255,255,0.3);}
-.sp-btn:hover{background:#17a348;transform:translateY(-2px);box-shadow:0 8px 25px rgba(29,185,84,0.3);}
-.sp-btn:active{transform:scale(0.98);}
-.sp-hint{font-size:10px;color:rgba(255,255,255,0.15);margin-top:12px;font-style:italic;letter-spacing:1px;animation:sp-fade 0.5s ease 2s both;opacity:0;}
-
-/* ══════════════════════════════════
-   ETAPE 2 — ANIMATION CINEMATIQUE
-══════════════════════════════════ */
-.cinema{position:absolute;inset:0;z-index:11;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;}
-.cin-bar-t{position:absolute;top:0;left:0;right:0;height:80px;background:#000;}
-.cin-bar-b{position:absolute;bottom:0;left:0;right:0;height:80px;background:#000;}
-.cin-logo{text-align:center;opacity:0;}
-.cin-france{font-size:42px;font-weight:900;font-style:italic;color:#1DB954;font-family:Impact,sans-serif;}
-.cin-life{font-size:42px;font-weight:900;font-style:italic;color:#fff;font-family:Impact,sans-serif;}
-.cin-rp{display:block;font-size:13px;font-weight:700;font-style:italic;color:rgba(255,255,255,0.3);letter-spacing:6px;margin-top:4px;font-family:Impact,sans-serif;}
-.cin-line{width:0;height:3px;display:flex;margin:12px auto 0;}
-.cl1{flex:1;background:#002395;}.cl2{flex:1;background:#e0e5ed;}.cl3{flex:1;background:#ED2939;}
-.cin-sub{font-size:10px;color:rgba(255,255,255,0.15);letter-spacing:3px;text-transform:uppercase;margin-top:14px;font-style:italic;opacity:0;}
-
-/* ══════════════════════════════════
-   ETAPE 3 — MENU CHARCREATOR
-══════════════════════════════════ */
-.menu{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:12px;opacity:0;}
-
-.panel{width:100%;max-width:780px;background:rgba(6,6,6,0.97);border:1px solid rgba(29,185,84,0.2);border-radius:10px;overflow:hidden;}
-.stripe2{height:4px;display:flex;}
-.s1{flex:1;background:#002395;}.s2{flex:1;background:#e0e5ed;}.s3{flex:1;background:#ED2939;}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(3,3,3,0.98);border-bottom:1px solid rgba(29,185,84,0.12);}
-.tl{display:flex;align-items:center;gap:10px;}
-.tico{width:30px;height:30px;border-radius:6px;background:rgba(29,185,84,0.12);border:1px solid rgba(29,185,84,0.25);display:flex;align-items:center;justify-content:center;font-size:14px;}
-.ttl{font-size:13px;font-weight:900;font-style:italic;color:#fff;font-family:Impact,sans-serif;letter-spacing:0.5px;}
-.ttl span{color:#1DB954;}
-.tsu{font-size:9px;color:rgba(255,255,255,0.25);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px;font-style:italic;}
-.sts{display:flex;gap:5px;align-items:center;}
-.st{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:700;color:rgba(255,255,255,0.18);font-style:italic;}
-.st.a{color:rgba(29,185,84,0.85);}
-.st.d{color:rgba(29,185,84,0.5);}
-.stn{width:16px;height:16px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:8px;}
-.st.d .stn{background:rgba(29,185,84,0.15);}
-.ss{width:12px;height:1px;background:rgba(255,255,255,0.08);}
-.body{display:grid;grid-template-columns:148px 1fr;}
-.left{border-right:1px solid rgba(29,185,84,0.1);display:flex;flex-direction:column;background:rgba(0,0,0,0.5);}
-.lh{padding:8px 11px 6px;font-size:8px;font-weight:700;color:rgba(29,185,84,0.4);letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid rgba(29,185,84,0.08);font-style:italic;}
-.sxr{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:7px;}
-.sx{padding:8px 4px;border-radius:5px;border:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.02);cursor:pointer;text-align:center;transition:all 0.14s;}
-.sx:hover{background:rgba(29,185,84,0.06);}
-.sx.m{border-color:rgba(29,185,84,0.4);background:rgba(29,185,84,0.08);}
-.sx.f{border-color:rgba(237,41,57,0.4);background:rgba(237,41,57,0.08);}
-.sxi{font-size:16px;display:block;margin-bottom:2px;}
-.sxl{font-size:10px;font-weight:700;font-style:italic;}
-.sx.m .sxl{color:#1DB954;}.sx.f .sxl{color:#ff7070;}
-.sx:not(.m):not(.f) .sxl{color:rgba(255,255,255,0.28);}
-.sk-sec{padding:4px 7px 7px;}
-.sk-lbl{font-size:8px;font-weight:700;color:rgba(29,185,84,0.35);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;font-style:italic;}
-.sk-btns{display:flex;flex-wrap:wrap;gap:4px;}
-.skb{width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);cursor:pointer;font-size:12px;font-weight:700;color:rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center;transition:all 0.14s;}
-.skb:hover{border-color:rgba(29,185,84,0.4);color:#1DB954;background:rgba(29,185,84,0.08);}
-.skb.sel{border-color:rgba(29,185,84,0.7);background:#1DB954;color:#000;}
-.skb.self{border-color:rgba(237,41,57,0.6);background:rgba(237,41,57,0.25);color:#ff7070;}
-.sk-hint{font-size:9px;color:rgba(29,185,84,0.2);line-height:1.7;font-style:italic;}
-.m3d{flex:1;background:rgba(0,0,0,0.7);border-top:1px solid rgba(29,185,84,0.08);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;min-height:170px;}
-.m3f2{position:absolute;bottom:0;left:0;right:0;height:36px;background:rgba(0,10,0,0.4);border-top:1px solid rgba(29,185,84,0.1);}
-.mann{position:relative;z-index:2;display:none;flex-direction:column;align-items:center;animation:mfl 3s ease-in-out infinite;}
+/* Zone 3D */
+.m-3d{background:rgba(0,0,0,0.35);border:1px solid rgba(29,185,84,0.2);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;min-height:155px;}
+.m-3d-floor{position:absolute;bottom:0;left:0;right:0;height:28px;background:rgba(0,0,0,0.3);border-top:1px solid rgba(29,185,84,0.12);}
+.m-3d-sh{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:36px;height:6px;background:rgba(0,0,0,0.4);border-radius:50%;filter:blur(3px);display:none;}
+.m-mann{position:relative;z-index:2;display:none;flex-direction:column;align-items:center;animation:mfl 3s ease-in-out infinite;}
 @keyframes mfl{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
-.mh{width:22px;height:22px;border-radius:50%;border:2px solid;margin-bottom:3px;}
-.mb{width:36px;height:48px;border-radius:5px 5px 3px 3px;border:2px solid;margin-bottom:2px;}
-.mls{display:flex;gap:3px;}
-.ml{width:13px;height:32px;border-radius:3px;border:2px solid;}
-.mno{font-size:9px;color:rgba(29,185,84,0.25);position:relative;z-index:2;text-align:center;font-style:italic;}
-.mtag{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);border:1px solid rgba(29,185,84,0.25);border-radius:2px;padding:2px 8px;font-size:8px;color:rgba(29,185,84,0.55);white-space:nowrap;z-index:3;display:none;font-style:italic;font-weight:700;}
-.right{padding:12px 16px;display:flex;flex-direction:column;gap:9px;}
-.rh{font-size:8px;font-weight:700;color:rgba(29,185,84,0.4);letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid rgba(29,185,84,0.1);padding-bottom:6px;font-style:italic;}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
-.f{display:flex;flex-direction:column;gap:4px;}
-.fl{font-size:8px;font-weight:700;color:rgba(255,255,255,0.22);letter-spacing:1.5px;text-transform:uppercase;font-style:italic;}
-.fi{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:4px;padding:8px 10px;color:#e8e9f2;font-size:12px;font-family:inherit;outline:none;transition:border 0.14s;width:100%;}
-.fi:focus{border-color:rgba(29,185,84,0.5);background:rgba(29,185,84,0.04);}
-.fi::placeholder{color:rgba(255,255,255,0.1);}
-textarea.fi{resize:none;height:48px;line-height:1.55;}
-.sep{height:1px;background:rgba(29,185,84,0.1);}
-.pcard{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:5px;background:rgba(255,255,255,0.03);border:1px solid rgba(29,185,84,0.12);position:relative;overflow:hidden;}
-.pcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:#1DB954;}
-.pav{width:32px;height:32px;border-radius:50%;background:rgba(29,185,84,0.12);border:1px solid rgba(29,185,84,0.25);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#1DB954;flex-shrink:0;}
-.pnm{font-size:12px;font-weight:600;color:#e8e9f2;}
-.pmt{font-size:9px;color:rgba(255,255,255,0.28);margin-top:2px;}
-.err{font-size:11px;color:#ff7070;min-height:13px;}
-.cbtn{width:100%;padding:11px;border-radius:5px;background:#1DB954;border:none;color:#000;font-size:13px;font-weight:900;cursor:pointer;font-family:Impact,sans-serif;transition:all 0.14s;letter-spacing:1px;font-style:italic;}
-.cbtn:hover{background:#17a348;transform:translateY(-1px);}
-.cbtn.ok{background:#0f6e56;color:#1DB954;}
-.nt{font-size:9px;color:rgba(255,255,255,0.1);text-align:center;font-style:italic;}
-.footer{background:rgba(3,3,3,0.98);border-top:1px solid rgba(29,185,84,0.1);padding:7px 16px;display:flex;align-items:center;justify-content:space-between;font-size:9px;color:rgba(255,255,255,0.18);font-style:italic;}
-.fp{display:flex;align-items:center;gap:5px;}
-.fpd{width:5px;height:5px;border-radius:50%;background:#1DB954;animation:bk 1.5s infinite;}
+.m-mh{width:22px;height:22px;border-radius:50%;border:2px solid rgba(29,185,84,0.6);margin-bottom:3px;}
+.m-mb{width:34px;height:46px;border-radius:4px 4px 2px 2px;border:2px solid rgba(29,185,84,0.5);margin-bottom:2px;}
+.m-mls{display:flex;gap:3px;}
+.m-ml{width:12px;height:30px;border-radius:2px;border:2px solid rgba(29,185,84,0.4);}
+.m-3d-no{font-size:10px;color:rgba(255,255,255,0.3);z-index:2;font-style:italic;}
+.m-3d-tag{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);border:1px solid rgba(29,185,84,0.4);border-radius:2px;padding:2px 8px;font-size:9px;color:#1DB954;white-space:nowrap;z-index:3;display:none;font-style:italic;font-weight:700;}
+
+/* CENTRE */
+.m-center{display:flex;flex-direction:column;gap:10px;padding:0 16px;}
+.m-flbl{font-size:9px;font-weight:700;color:rgba(255,255,255,0.4);letter-spacing:1.5px;text-transform:uppercase;font-style:italic;margin-bottom:4px;}
+.m-inp{width:100%;background:rgba(255,255,255,0.07);border:1px solid rgba(29,185,84,0.4);border-radius:2px;padding:7px 9px;color:#fff;font-size:12px;font-family:Tahoma,sans-serif;outline:none;transition:all 0.12s;}
+.m-inp:focus{border-color:#1DB954;box-shadow:0 0 0 2px rgba(29,185,84,0.12);}
+.m-inp::placeholder{color:rgba(255,255,255,0.2);}
+.m-inp[readonly]{color:rgba(255,255,255,0.4);cursor:default;border-color:rgba(255,255,255,0.12);}
+textarea.m-inp{resize:none;height:50px;line-height:1.55;}
+.m-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.m-line{height:1px;background:rgba(29,185,84,0.18);}
+
+/* Aperçu */
+.m-prev{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:3px;border:1px solid rgba(29,185,84,0.3);background:rgba(29,185,84,0.06);}
+.m-prev-av{width:32px;height:32px;border-radius:50%;background:rgba(29,185,84,0.12);border:2px solid #1DB954;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#1DB954;flex-shrink:0;font-family:Impact,sans-serif;font-style:italic;}
+.m-prev-name{font-size:13px;font-weight:700;color:#fff;font-family:Impact,sans-serif;font-style:italic;}
+.m-prev-info{font-size:9px;color:rgba(255,255,255,0.35);margin-top:2px;}
+.m-err{font-size:11px;color:#ff6b6b;font-style:italic;min-height:14px;}
+
+.m-confirm{width:100%;padding:11px;border-radius:3px;background:linear-gradient(to bottom,#1DB954,#17a348);border:1px solid #0f7a38;border-bottom:3px solid #0a5a28;color:#000;font-size:14px;font-weight:700;cursor:pointer;font-family:Tahoma,sans-serif;transition:all 0.12s;letter-spacing:1px;}
+.m-confirm:hover{background:linear-gradient(to bottom,#22c55e,#1DB954);transform:translateY(-1px);}
+.m-confirm:active{transform:translateY(2px);border-bottom-width:1px;}
+.m-confirm.ok{background:linear-gradient(to bottom,#555,#444);border-color:#333;color:#1DB954;}
+.m-note{font-size:9px;color:rgba(255,255,255,0.2);text-align:center;font-style:italic;}
+
+/* DROITE */
+.m-right{display:flex;flex-direction:column;gap:5px;padding-left:18px;}
+.m-rule{display:flex;gap:7px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+.m-rn{font-size:10px;font-weight:700;font-style:italic;color:#1DB954;font-family:Impact,sans-serif;flex-shrink:0;min-width:18px;}
+.m-rt{font-size:10px;color:rgba(255,255,255,0.5);line-height:1.5;}
+
+/* FOOTER */
+.m-footer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:10px;border-top:1px solid rgba(29,185,84,0.15);}
+.m-foot-logo{font-family:Impact,sans-serif;font-style:italic;font-size:13px;}
+.m-foot-logo span:first-child{color:#1DB954;}
+.m-foot-logo span:last-child{color:rgba(255,255,255,0.4);}
+.m-online{display:flex;align-items:center;gap:5px;font-size:9px;color:rgba(255,255,255,0.3);font-style:italic;}
+.m-pulse{width:5px;height:5px;border-radius:50%;background:#1DB954;animation:bk 1.5s infinite;}
 @keyframes bk{0%,100%{opacity:1;}50%{opacity:0.2;}}
 
-/* STEP INDICATOR */
-.steps-ind{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:30;}
-.step-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.15);transition:all 0.3s;}
-.step-dot.active{background:#1DB954;width:24px;border-radius:4px;}
-
-/* REPLAY */
-.replay-btn{position:absolute;top:10px;right:10px;z-index:50;background:rgba(29,185,84,0.15);border:1px solid rgba(29,185,84,0.3);border-radius:4px;padding:5px 10px;font-size:10px;font-weight:700;font-style:italic;color:#1DB954;cursor:pointer;letter-spacing:1px;}
-.replay-btn:hover{background:rgba(29,185,84,0.25);}
+.dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:30;}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.15);transition:all 0.3s;}
+.dot.active{background:#1DB954;width:20px;border-radius:3px;}
+.replay-b{position:absolute;top:8px;right:8px;z-index:40;background:rgba(29,185,84,0.1);border:1px solid rgba(29,185,84,0.25);border-radius:3px;padding:4px 9px;font-size:10px;color:rgba(29,185,84,0.7);cursor:pointer;font-style:italic;}
+.replay-b:hover{background:rgba(29,185,84,0.2);}
 </style>
 
-<div class="scene" id="scene">
-  <div class="bg-paris"></div>
-  <div class="bg-ov"></div>
-  <div class="tricolor"><div class="tc1"></div><div class="tc2"></div><div class="tc3"></div></div>
+<div class="scene">
+<div class="bg-paris"></div>
 
-  <!-- ETAPE 1 : SPLASH -->
-  <div class="splash" id="splash">
-    <div class="sp-logo">
-      <span class="sp-france">FRANCE </span><span class="sp-life">LIFE</span>
-      <span class="sp-rp">ROLEPLAY</span>
-    </div>
-    <div class="sp-line"><div class="sl1"></div><div class="sl2"></div><div class="sl3"></div></div>
-    <div class="sp-sub">Création de personnage</div>
-    <button class="sp-btn" onclick="goStep2()">COMMENCER</button>
-    <div class="sp-hint">Appuie sur ENTRÉE pour commencer</div>
+<div class="splash" id="splash">
+  <div class="sp-logo">
+    <span class="sp-f">FRANCE </span><span class="sp-l">LIFE</span>
+    <span class="sp-r">Roleplay</span>
   </div>
+  <div class="sp-line"><div class="sl1"></div><div class="sl2"></div><div class="sl3"></div></div>
+  <div class="sp-sub">Création de personnage</div>
+  <button class="sp-btn" onclick="goMenu()">▶ COMMENCER</button>
+  <div class="sp-hint">Appuie sur Entrée pour commencer</div>
+</div>
 
-  <!-- ETAPE 2 : CINEMA -->
-  <div class="cinema" id="cinema">
-    <div class="cin-bar-t"></div>
-    <div class="cin-bar-b"></div>
-    <div class="cin-logo" id="cin-logo">
-      <span class="cin-france">FRANCE </span><span class="cin-life">LIFE</span>
-      <span class="cin-rp">ROLEPLAY</span>
-    </div>
-    <div class="cin-line" id="cin-line"><div class="cl1"></div><div class="cl2"></div><div class="cl3"></div></div>
-    <div class="cin-sub" id="cin-sub">Création de personnage</div>
-  </div>
-
-  <!-- ETAPE 3 : MENU -->
-  <div class="menu" id="menu">
-    <div class="panel">
-      <div class="stripe2"><div class="s1"></div><div class="s2"></div><div class="s3"></div></div>
-      <div class="topbar">
-        <div class="tl">
-          <div class="tico">⚔️</div>
-          <div>
-            <div class="ttl"><span>FRANCE </span>LIFE ROLEPLAY</div>
-            <div class="tsu">Création de personnage</div>
-          </div>
-        </div>
-        <div class="sts">
-          <div class="st a" id="st1"><div class="stn">1</div>Identité</div>
-          <div class="ss"></div>
-          <div class="st" id="st2"><div class="stn">2</div>Apparence</div>
-          <div class="ss"></div>
-          <div class="st" id="st3"><div class="stn">3</div>Histoire</div>
-        </div>
-      </div>
-      <div class="body">
-        <div class="left">
-          <div class="lh">Modèle & Tenue</div>
-          <div class="sxr">
-            <div class="sx" id="bh" onclick="setSx('H')"><span class="sxi">♂</span><span class="sxl">Homme</span></div>
-            <div class="sx" id="bf" onclick="setSx('F')"><span class="sxi">♀</span><span class="sxl">Femme</span></div>
-          </div>
-          <div class="sk-sec">
-            <div class="sk-lbl">Tenue</div>
-            <div class="sk-btns" id="skbtns"><div class="sk-hint">Choisis<br/>un sexe</div></div>
-          </div>
-          <div class="m3d">
-            <div class="m3f2"></div>
-            <div class="mno" id="mno">Aucun skin</div>
-            <div class="mann" id="mann">
-              <div class="mh" id="mh"></div>
-              <div class="mb" id="mb"></div>
-              <div class="mls"><div class="ml" id="ml1"></div><div class="ml" id="ml2"></div></div>
-            </div>
-            <div class="mtag" id="mtag"></div>
-          </div>
-        </div>
-        <div class="right">
-          <div class="rh">Identité du personnage</div>
-          <div class="fg">
-            <div class="f"><div class="fl">Prénom *</div><input class="fi" id="pr" placeholder="Jean" oninput="upd()"/></div>
-            <div class="f"><div class="fl">Nom *</div><input class="fi" id="nm" placeholder="Dupont" oninput="upd()"/></div>
-          </div>
-          <div class="fg">
-            <div class="f"><div class="fl">Âge * (18-80)</div><input class="fi" id="ag" type="number" min="18" max="80" placeholder="25" oninput="upd()"/></div>
-            <div class="f"><div class="fl">Sexe</div><input class="fi" id="sxd" readonly placeholder="—" style="cursor:default;"/></div>
-          </div>
-          <div class="f"><div class="fl">Histoire (optionnel)</div><textarea class="fi" id="hi" placeholder="Décris brièvement ton personnage..."></textarea></div>
-          <div class="sep"></div>
-          <div class="pcard">
-            <div class="pav" id="pav">??</div>
-            <div>
-              <div class="pnm" id="pnm">Nouveau personnage</div>
-              <div class="pmt" id="pmt">En attente...</div>
-            </div>
-          </div>
-          <div class="err" id="err"></div>
-          <button class="cbtn" id="cb" onclick="doCf()">✦ CRÉER MON PERSONNAGE</button>
-          <div class="nt">Ce menu ne peut pas être fermé sans valider.</div>
-        </div>
-      </div>
-      <div class="footer">
-        <span style="color:rgba(29,185,84,0.5);font-weight:900;font-style:italic;font-size:11px;font-family:Impact,sans-serif;letter-spacing:1px;">FRANCE <span style="color:rgba(255,255,255,0.4);">LIFE</span> ROLEPLAY</span>
-        <span style="color:rgba(255,255,255,0.12);">Ce menu ne peut pas être fermé sans valider</span>
-        <div class="fp"><div class="fpd"></div>Serveur en ligne</div>
-      </div>
+<div class="menu-wrap" id="menu-wrap">
+<div class="menu">
+  <div class="m-header">
+    <span class="m-f">FRANCE </span><span class="m-l">LIFE</span>
+    <span class="m-r">Roleplay</span>
+    <div class="m-steps">
+      <div class="m-step a" id="st1"><div class="m-stn">1</div>Identité</div>
+      <div class="m-ss"></div>
+      <div class="m-step" id="st2"><div class="m-stn">2</div>Apparence</div>
+      <div class="m-ss"></div>
+      <div class="m-step" id="st3"><div class="m-stn">3</div>Histoire</div>
     </div>
   </div>
 
-  <!-- DOTS -->
-  <div class="steps-ind">
-    <div class="step-dot active" id="dot1"></div>
-    <div class="step-dot" id="dot2"></div>
-    <div class="step-dot" id="dot3"></div>
+  <div class="m-left">
+    <div>
+      <div class="m-sec">Sexe</div>
+      <div class="m-sexe">
+        <div class="m-sx" id="bh" onclick="setSx('H')"><span class="m-sx-ico">♂</span><span class="m-sx-lbl">Homme</span></div>
+        <div class="m-sx" id="bf" onclick="setSx('F')"><span class="m-sx-ico">♀</span><span class="m-sx-lbl">Femme</span></div>
+      </div>
+      <div class="m-sec">Tenue</div>
+      <div class="m-skins" id="skbtns"><div class="m-hint">Choisis un sexe</div></div>
+    </div>
+    <div class="m-3d">
+      <div class="m-3d-floor"></div>
+      <div class="m-3d-sh" id="msh"></div>
+      <div class="m-3d-no" id="mno">Aucun skin</div>
+      <div class="m-mann" id="mann">
+        <div class="m-mh" id="mh"></div>
+        <div class="m-mb" id="mb"></div>
+        <div class="m-mls"><div class="m-ml" id="ml1"></div><div class="m-ml" id="ml2"></div></div>
+      </div>
+      <div class="m-3d-tag" id="mtag"></div>
+    </div>
   </div>
 
-  <button class="replay-btn" onclick="replay()">↺ Rejouer</button>
+  <div class="m-center">
+    <div class="m-sec" style="margin-bottom:0;">Identité RP</div>
+    <div class="m-row">
+      <div><div class="m-flbl">Prénom *</div><input class="m-inp" id="pr" placeholder="Jean" oninput="upd()"/></div>
+      <div><div class="m-flbl">Nom *</div><input class="m-inp" id="nm" placeholder="Dupont" oninput="upd()"/></div>
+    </div>
+    <div class="m-row">
+      <div><div class="m-flbl">Âge * (18-80)</div><input class="m-inp" id="ag" type="number" min="18" max="80" placeholder="25" oninput="upd()"/></div>
+      <div><div class="m-flbl">Sexe</div><input class="m-inp" id="sxd" readonly placeholder="—" style="cursor:default;"/></div>
+    </div>
+    <div><div class="m-flbl">Histoire (optionnel)</div><textarea class="m-inp" id="hi" placeholder="Décris brièvement ton personnage..."></textarea></div>
+    <div class="m-line"></div>
+    <div class="m-prev">
+      <div class="m-prev-av" id="pav">??</div>
+      <div>
+        <div class="m-prev-name" id="pnm">Nouveau personnage</div>
+        <div class="m-prev-info" id="pmt">En attente...</div>
+      </div>
+    </div>
+    <div class="m-err" id="err"></div>
+    <button class="m-confirm" id="cb" onclick="doCf()">✦ CRÉER MON PERSONNAGE</button>
+    <div class="m-note">Ce menu ne peut pas être fermé sans valider.</div>
+  </div>
+
+  <div class="m-right">
+    <div class="m-sec">Règles RP</div>
+    <div class="m-rule"><div class="m-rn">01</div><div class="m-rt">Reste dans ton personnage à tout moment.</div></div>
+    <div class="m-rule"><div class="m-rn">02</div><div class="m-rt">Pas de RDM sans raison RP.</div></div>
+    <div class="m-rule"><div class="m-rn">03</div><div class="m-rt">Pas de NLR après une mort.</div></div>
+    <div class="m-rule"><div class="m-rn">04</div><div class="m-rt">Staff = décision finale.</div></div>
+    <div class="m-rule"><div class="m-rn">05</div><div class="m-rt">Micro obligatoire : police, SAMU.</div></div>
+    <div class="m-rule"><div class="m-rn">06</div><div class="m-rt">FailRP est sanctionné.</div></div>
+    <div class="m-rule"><div class="m-rn">07</div><div class="m-rt">Bonne immersion = bonne communauté.</div></div>
+  </div>
+
+  <div class="m-footer">
+    <div class="m-foot-logo"><span>FRANCE </span><span>LIFE ROLEPLAY</span></div>
+    <div class="m-online"><div class="m-pulse"></div>Serveur en ligne</div>
+  </div>
+</div>
+</div>
+
+<div class="dots"><div class="dot active" id="dot1"></div><div class="dot" id="dot2"></div></div>
+<button class="replay-b" onclick="replay()">↺ Rejouer</button>
 </div>
 
 <script>
-function setDot(n){
-  for(let i=1;i<=3;i++){
-    document.getElementById('dot'+i).className='step-dot'+(i===n?' active':'');
-  }
+function goMenu(){
+  const sp=document.getElementById('splash');
+  let a=1;const f=setInterval(()=>{a-=0.1;sp.style.opacity=Math.max(0,a);if(a<=0){clearInterval(f);sp.style.display='none';showMenu();}},16);
 }
-
-// ── ETAPE 2 : ANIMATION CINEMATIQUE ──
-function goStep2(){
-  // Fade out splash
-  const splash=document.getElementById('splash');
-  let a=1;
-  const fade=setInterval(()=>{
-    a-=0.08; splash.style.opacity=Math.max(0,a);
-    if(a<=0){ clearInterval(fade); splash.style.display='none'; showCinema(); }
-  },16);
-}
-
-function showCinema(){
-  setDot(2);
-  const cinema=document.getElementById('cinema');
-  cinema.style.display='flex';
-  cinema.style.opacity='1';
-
-  // Logo apparait
-  setTimeout(()=>{
-    const logo=document.getElementById('cin-logo');
-    logo.style.transition='opacity 0.7s, letter-spacing 0.7s';
-    logo.style.opacity='1';
-    logo.style.letterSpacing='2px';
-  },200);
-
-  // Ligne tricolore
-  setTimeout(()=>{
-    const line=document.getElementById('cin-line');
-    line.style.transition='width 0.5s';
-    line.style.width='180px';
-  },800);
-
-  // Sous-titre
-  setTimeout(()=>{
-    const sub=document.getElementById('cin-sub');
-    sub.style.transition='opacity 0.4s';
-    sub.style.opacity='1';
-  },1200);
-
-  // Fade out cinema + show menu
-  setTimeout(()=>{
-    let a=1;
-    const fade=setInterval(()=>{
-      a-=0.05; cinema.style.opacity=Math.max(0,a);
-      if(a<=0){ clearInterval(fade); cinema.style.display='none'; showMenu(); }
-    },16);
-  },2200);
-}
-
-// ── ETAPE 3 : MENU ──
 function showMenu(){
-  setDot(3);
-  const menu=document.getElementById('menu');
-  menu.style.display='flex';
-  let a=0;
-  const fade=setInterval(()=>{
-    a+=0.06; menu.style.opacity=Math.min(1,a);
-    if(a>=1) clearInterval(fade);
-  },16);
+  document.getElementById('dot1').className='dot';document.getElementById('dot2').className='dot active';
+  const m=document.getElementById('menu-wrap');m.style.display='flex';
+  let a=0;const f=setInterval(()=>{a+=0.08;m.style.opacity=Math.min(1,a);if(a>=1)clearInterval(f);},16);
 }
-
 function replay(){
-  // Reset tout
-  const splash=document.getElementById('splash');
-  const cinema=document.getElementById('cinema');
-  const menu=document.getElementById('menu');
-  splash.style.display='flex'; splash.style.opacity='1';
-  cinema.style.display='none'; cinema.style.opacity='0';
-  menu.style.display='none'; menu.style.opacity='0';
-  document.getElementById('cin-logo').style.opacity='0';
-  document.getElementById('cin-line').style.width='0';
-  document.getElementById('cin-sub').style.opacity='0';
-  setDot(1);
-  // Reset champs
+  const sp=document.getElementById('splash'),mw=document.getElementById('menu-wrap');
+  sp.style.display='flex';sp.style.opacity='1';mw.style.opacity='0';
+  document.getElementById('dot1').className='dot active';document.getElementById('dot2').className='dot';
   ['pr','nm','ag','hi'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('sxd').value='';
-  document.getElementById('pav').textContent='??';
-  document.getElementById('pnm').textContent='Nouveau personnage';
-  document.getElementById('pmt').textContent='En attente...';
-  document.getElementById('err').textContent='';
-  document.getElementById('cb').textContent='✦ CRÉER MON PERSONNAGE';
-  document.getElementById('cb').classList.remove('ok');
-  document.getElementById('skbtns').innerHTML='<div class="sk-hint">Choisis<br/>un sexe</div>';
-  document.getElementById('mann').style.display='none';
-  document.getElementById('mno').style.display='block';
-  document.getElementById('mtag').style.display='none';
-  document.getElementById('bh').className='sx';
-  document.getElementById('bf').className='sx';
-  document.getElementById('st1').className='st a';
-  document.getElementById('st2').className='st';
-  document.getElementById('st3').className='st';
-  sex=''; idx=-1; sknm='';
+  document.getElementById('sxd').value='';document.getElementById('pav').textContent='??';
+  document.getElementById('pnm').textContent='Nouveau personnage';document.getElementById('pmt').textContent='En attente...';
+  document.getElementById('err').textContent='';document.getElementById('cb').textContent='✦ CRÉER MON PERSONNAGE';document.getElementById('cb').classList.remove('ok');
+  document.getElementById('skbtns').innerHTML='<div class="m-hint">Choisis un sexe</div>';
+  document.getElementById('mann').style.display='none';document.getElementById('msh').style.display='none';
+  document.getElementById('mno').style.display='block';document.getElementById('mtag').style.display='none';
+  document.getElementById('bh').className='m-sx';document.getElementById('bf').className='m-sx';
+  document.getElementById('st1').className='m-step a';document.getElementById('st2').className='m-step';document.getElementById('st3').className='m-step';
+  sex='';idx=-1;sknm='';
 }
-
-// Entrée = commencer
-document.addEventListener('keydown',function(e){
-  if((e.key==='Enter'||e.key===' ') && document.getElementById('splash').style.display!=='none'){
-    goStep2();
-  }
-});
-
-// ── MENU LOGIC ──
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('splash').style.display!=='none')goMenu();});
 const SK={
-  H:[
-    {hc:'rgba(210,140,70,0.7)',bc:'rgba(60,90,160,0.65)',lc:'rgba(45,70,130,0.6)',ac:'rgba(29,185,84,'},
-    {hc:'rgba(190,130,60,0.7)',bc:'rgba(90,55,35,0.65)',lc:'rgba(70,45,28,0.6)',ac:'rgba(29,185,84,'},
-    {hc:'rgba(210,190,150,0.7)',bc:'rgba(28,32,52,0.8)',lc:'rgba(22,26,45,0.75)',ac:'rgba(29,185,84,'},
-    {hc:'rgba(210,190,150,0.7)',bc:'rgba(20,24,42,0.8)',lc:'rgba(16,20,38,0.75)',ac:'rgba(29,185,84,'},
-    {hc:'rgba(210,190,150,0.7)',bc:'rgba(230,235,255,0.1)',lc:'rgba(30,36,54,0.75)',ac:'rgba(29,185,84,'},
-  ],
-  F:[
-    {hc:'rgba(210,160,160,0.65)',bc:'rgba(150,45,65,0.6)',lc:'rgba(110,35,50,0.55)',ac:'rgba(255,112,112,'},
-    {hc:'rgba(210,170,130,0.65)',bc:'rgba(88,108,65,0.6)',lc:'rgba(68,88,50,0.55)',ac:'rgba(255,112,112,'},
-    {hc:'rgba(210,160,160,0.65)',bc:'rgba(65,105,150,0.6)',lc:'rgba(52,85,118,0.55)',ac:'rgba(255,112,112,'},
-    {hc:'rgba(210,170,130,0.65)',bc:'rgba(108,65,88,0.6)',lc:'rgba(88,52,70,0.55)',ac:'rgba(255,112,112,'},
-    {hc:'rgba(210,160,160,0.65)',bc:'rgba(44,86,128,0.6)',lc:'rgba(36,70,102,0.55)',ac:'rgba(255,112,112,'},
-    {hc:'rgba(210,190,150,0.65)',bc:'rgba(30,30,50,0.8)',lc:'rgba(25,25,42,0.75)',ac:'rgba(255,112,112,'},
-  ]
+  H:[{hc:'rgba(210,140,70,0.7)',bc:'rgba(60,90,160,0.65)',lc:'rgba(45,70,130,0.6)'},{hc:'rgba(190,130,60,0.7)',bc:'rgba(90,55,35,0.65)',lc:'rgba(70,45,28,0.6)'},{hc:'rgba(210,190,150,0.7)',bc:'rgba(28,32,52,0.8)',lc:'rgba(22,26,45,0.75)'},{hc:'rgba(210,190,150,0.7)',bc:'rgba(20,24,42,0.8)',lc:'rgba(16,20,38,0.75)'},{hc:'rgba(210,190,150,0.7)',bc:'rgba(230,235,255,0.1)',lc:'rgba(30,36,54,0.75)'}],
+  F:[{hc:'rgba(210,160,160,0.65)',bc:'rgba(150,45,65,0.6)',lc:'rgba(110,35,50,0.55)'},{hc:'rgba(210,170,130,0.65)',bc:'rgba(88,108,65,0.6)',lc:'rgba(68,88,50,0.55)'},{hc:'rgba(210,160,160,0.65)',bc:'rgba(65,105,150,0.6)',lc:'rgba(52,85,118,0.55)'},{hc:'rgba(210,170,130,0.65)',bc:'rgba(108,65,88,0.6)',lc:'rgba(88,52,70,0.55)'},{hc:'rgba(210,160,160,0.65)',bc:'rgba(44,86,128,0.6)',lc:'rgba(36,70,102,0.55)'},{hc:'rgba(210,190,150,0.65)',bc:'rgba(30,30,50,0.8)',lc:'rgba(25,25,42,0.75)'}]
 };
 let sex='',idx=-1,sknm='';
 function setSx(s){
   sex=s;idx=-1;sknm='';
-  document.getElementById('bh').className='sx'+(s==='H'?' m':'');
-  document.getElementById('bf').className='sx'+(s==='F'?' f':'');
+  document.getElementById('bh').className='m-sx'+(s==='H'?' m':'');
+  document.getElementById('bf').className='m-sx'+(s==='F'?' f':'');
   document.getElementById('sxd').value=s==='H'?'Homme':'Femme';
-  buildBtns(s);hideMann();upd();
-  document.getElementById('st2').className='st a';
+  buildBtns(s);hideMann();upd();document.getElementById('st2').className='m-step a';
 }
 function buildBtns(s){
   const b=document.getElementById('skbtns');b.innerHTML='';
-  SK[s].forEach((_,i)=>{
-    const d=document.createElement('div');
-    d.className='skb';d.id='k'+i;d.textContent=i+1;
-    d.onclick=()=>selSk(i,SK[s][i],s);
-    b.appendChild(d);
-  });
+  SK[s].forEach((_,i)=>{const d=document.createElement('div');d.className='m-skb';d.id='k'+i;d.textContent=i+1;d.onclick=()=>selSk(i,SK[s][i],s);b.appendChild(d);});
 }
 function selSk(i,sk,s){
-  document.querySelectorAll('.skb').forEach(b=>b.className='skb');
-  document.getElementById('k'+i).className='skb '+(s==='H'?'sel':'self');
-  idx=i;sknm='Skin '+(i+1);showMann(sk,s);
-  document.getElementById('st2').className='st d';
-  document.getElementById('st3').className='st a';upd();
+  document.querySelectorAll('.m-skb').forEach(b=>b.className='m-skb');
+  document.getElementById('k'+i).className='m-skb '+(s==='H'?'sel':'self');
+  idx=i;sknm='Skin '+(i+1);showMann(sk);
+  document.getElementById('st2').className='m-step d';document.getElementById('st3').className='m-step a';upd();
 }
-function showMann(sk,s){
-  document.getElementById('mno').style.display='none';
-  document.getElementById('mtag').style.display='block';
-  document.getElementById('mtag').textContent='Skin '+(idx+1);
+function showMann(sk){
+  document.getElementById('mno').style.display='none';document.getElementById('msh').style.display='block';
+  document.getElementById('mtag').style.display='block';document.getElementById('mtag').textContent='Skin '+(idx+1);
   const m=document.getElementById('mann');m.style.display='flex';
-  const bc=`border:2px solid ${sk.ac}0.6)`;
-  document.getElementById('mh').style.cssText=`background:${sk.hc};${bc};width:22px;height:22px;border-radius:50%;margin-bottom:3px;`;
-  document.getElementById('mb').style.cssText=`background:${sk.bc};${bc};width:36px;height:48px;border-radius:5px 5px 3px 3px;margin-bottom:2px;`;
-  ['ml1','ml2'].forEach(id=>{document.getElementById(id).style.cssText=`background:${sk.lc};border:2px solid ${sk.ac}0.4);width:13px;height:32px;border-radius:3px;`;});
+  document.getElementById('mh').style.background=sk.hc;document.getElementById('mb').style.background=sk.bc;
+  document.getElementById('ml1').style.background=sk.lc;document.getElementById('ml2').style.background=sk.lc;
   let r=0;const sp=setInterval(()=>{r+=4;if(r>=360)clearInterval(sp);m.style.transform=`translateY(${-5*Math.abs(Math.sin(r*Math.PI/180))}px) rotateY(${r}deg)`;},14);
 }
-function hideMann(){
-  document.getElementById('mann').style.display='none';
-  document.getElementById('mtag').style.display='none';
-  document.getElementById('mno').style.display='block';
-}
+function hideMann(){document.getElementById('mann').style.display='none';document.getElementById('msh').style.display='none';document.getElementById('mno').style.display='block';document.getElementById('mtag').style.display='none';}
 function upd(){
-  const p=document.getElementById('pr').value.trim();
-  const n=document.getElementById('nm').value.trim();
-  const a=document.getElementById('ag').value;
+  const p=document.getElementById('pr').value.trim(),n=document.getElementById('nm').value.trim(),a=document.getElementById('ag').value;
   document.getElementById('pav').textContent=((p[0]||'?')+(n[0]||'?')).toUpperCase();
   document.getElementById('pnm').textContent=(p||'Prénom')+' '+(n||'Nom');
   const m=[];if(a)m.push(a+' ans');if(sex)m.push(sex==='H'?'Homme':'Femme');if(sknm)m.push(sknm);
   document.getElementById('pmt').textContent=m.length?m.join(' · '):'En attente...';
-  if(p&&n)document.getElementById('st1').className='st d';
+  if(p&&n)document.getElementById('st1').className='m-step d';
 }
 function doCf(){
-  const p=document.getElementById('pr').value.trim();
-  const n=document.getElementById('nm').value.trim();
-  const a=parseInt(document.getElementById('ag').value);
-  const err=document.getElementById('err');const btn=document.getElementById('cb');
-  if(!p){err.textContent='→ Entre ton prénom.';return;}
-  if(!n){err.textContent='→ Entre ton nom.';return;}
-  if(!a||a<18||a>80){err.textContent='→ Âge invalide.';return;}
-  if(!sex){err.textContent='→ Choisis un sexe.';return;}
-  if(idx<0){err.textContent='→ Choisis un skin.';return;}
-  err.textContent='';
-  btn.textContent='✦ PERSONNAGE CRÉÉ !';btn.classList.add('ok');
-  document.getElementById('st3').className='st d';
+  const p=document.getElementById('pr').value.trim(),n=document.getElementById('nm').value.trim(),a=parseInt(document.getElementById('ag').value);
+  const err=document.getElementById('err'),btn=document.getElementById('cb');
+  if(!p){err.textContent='▶ Entre ton prénom.';return;}
+  if(!n){err.textContent='▶ Entre ton nom.';return;}
+  if(!a||a<18||a>80){err.textContent='▶ Âge invalide (18-80).';return;}
+  if(!sex){err.textContent='▶ Choisis un sexe.';return;}
+  if(idx<0){err.textContent='▶ Choisis un skin.';return;}
+  err.textContent='';btn.textContent='✦ PERSONNAGE CRÉÉ !';btn.classList.add('ok');
+  document.getElementById('st3').className='m-step d';
   setTimeout(()=>{btn.textContent='✦ CRÉER MON PERSONNAGE';btn.classList.remove('ok');},2500);
 }
 </script>
